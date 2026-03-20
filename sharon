@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sharon Moses — BWL & Digital Commerce</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2e45;
+    --navy-light: #253d56;
+    --accent: #c8a96e;
+    --accent-pale: #e8d9bc;
+    --white: #f5f2ec;
+    --grey-light: #e8e4dc;
+    --grey-mid: #9a9590;
+    --text: #1a1814;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(13,27,42,0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,110,0.15);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); letter-spacing: .08em; }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a { color: rgba(245,242,236,.7); text-decoration: none; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent) !important; color: var(--navy) !important; padding: .4rem 1.2rem; border-radius: 2px; font-weight: 500; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: .3rem; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; transition: transform .3s, opacity .3s; }
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: rgba(13,27,42,.97);
+    flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--white); text-decoration: none; letter-spacing: .08em; transition: color .2s; }
+  .mobile-menu a:hover { color: var(--accent); }
+  .close-btn { position: absolute; top: 1.4rem; right: 1.4rem; background: none; border: none; color: var(--accent); font-size: 1.8rem; cursor: pointer; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1c3a52 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; text-align: center;
+  }
+  .hero-bg-dots {
+    position: absolute; inset: 0; opacity: .025;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 720px; padding: 9rem 2rem 5rem; }
+  .hero-eyebrow {
+    font-size: .75rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.4rem;
+    display: flex; align-items: center; justify-content: center; gap: .8rem;
+    opacity: 0; animation: fadeUp .7s .1s ease forwards;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 2rem; height: 1px; background: var(--accent); flex-shrink:0; }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 8vw, 7rem); font-weight: 300; line-height: 1.0;
+    color: var(--white); margin-bottom: .2rem;
+    opacity: 0; animation: fadeUp .7s .25s ease forwards;
+  }
+  .hero-name span { color: var(--accent); font-weight: 600; }
+  .hero-subtitle {
+    font-size: 1rem; color: rgba(245,242,236,.55); letter-spacing: .05em; margin-bottom: .2rem;
+    opacity: 0; animation: fadeUp .7s .35s ease forwards;
+  }
+  .hero-org {
+    font-size: .82rem; color: rgba(200,169,110,.7); letter-spacing: .1em; margin-bottom: 2.4rem;
+    opacity: 0; animation: fadeUp .7s .42s ease forwards;
+  }
+  .hero-value {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic;
+    color: var(--accent-pale); line-height: 1.6;
+    max-width: 520px; margin: 0 auto 2.8rem;
+    opacity: 0; animation: fadeUp .7s .55s ease forwards;
+  }
+  .hero-divider {
+    width: 2px; height: 3rem; background: linear-gradient(to bottom, var(--accent), transparent);
+    margin: 0 auto 2rem;
+    opacity: 0; animation: fadeUp .7s .48s ease forwards;
+  }
+  .hero-actions {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .7s .7s ease forwards;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--navy); padding: .85rem 2.2rem;
+    border-radius: 2px; text-decoration: none; font-weight: 500; font-size: .88rem;
+    letter-spacing: .06em; transition: background .2s, transform .15s, box-shadow .2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent-pale); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,169,110,.3); }
+  .btn-secondary {
+    border: 1px solid rgba(200,169,110,.4); color: var(--accent-pale); padding: .85rem 2.2rem;
+    border-radius: 2px; text-decoration: none; font-size: .88rem; letter-spacing: .06em;
+    transition: border-color .2s, color .2s, transform .15s; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* SHARED */
+  section { padding: 6rem 5rem; }
+  .section-eyebrow {
+    font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .section-eyebrow::before { content: ''; width: 1.5rem; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.15;
+    color: var(--navy); margin-bottom: .8rem;
+  }
+  .section-title.light { color: var(--white); }
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,.68,0,1.1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+  /* EXPERTISE */
+  #expertise { background: var(--white); }
+  .expertise-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+  .expertise-card {
+    border: 1px solid var(--grey-light); padding: 2.4rem 2rem; border-radius: 2px;
+    position: relative; overflow: hidden;
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+  }
+  .expertise-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--accent), var(--accent-pale));
+    transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.22,.68,0,1.2);
+  }
+  .expertise-card:hover::before { transform: scaleX(1); }
+  .expertise-card:hover { border-color: rgba(200,169,110,.3); transform: translateY(-5px); box-shadow: 0 16px 48px rgba(13,27,42,.08); }
+  .expertise-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--grey-light); line-height: 1; margin-bottom: 1rem; transition: color .3s; }
+  .expertise-card:hover .expertise-num { color: rgba(200,169,110,.25); }
+  .expertise-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--navy); margin-bottom: .8rem; }
+  .expertise-text { font-size: .88rem; line-height: 1.75; color: #4a4540; }
+
+  /* ABOUT */
+  #about { background: var(--navy); padding: 6rem 5rem; }
+  .about-content { max-width: 720px; margin: 0 auto; text-align: center; }
+  .about-text { font-size: .95rem; line-height: 1.85; color: rgba(245,242,236,.72); margin-bottom: 1.4rem; }
+  .about-highlights {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem;
+  }
+  .highlight-item {
+    display: flex; align-items: center; gap: .4rem; font-size: .82rem; color: var(--accent-pale);
+    padding: .4rem .9rem; border: 1px solid rgba(200,169,110,.15); border-radius: 2px;
+    transition: border-color .2s, color .2s;
+  }
+  .highlight-item:hover { border-color: rgba(200,169,110,.4); color: var(--accent); }
+  .highlight-item::before { content: '›'; color: var(--accent); }
+
+  /* TIMELINE */
+  #experience { background: var(--grey-light); }
+  .timeline { margin-top: 3rem; position: relative; max-width: 760px; }
+  .timeline::before { content: ''; position: absolute; left: 7rem; top: 0; bottom: 0; width: 1px; background: rgba(13,27,42,.1); }
+  .timeline-item { display: grid; grid-template-columns: 7rem 1fr; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+  .timeline-date { text-align: right; padding-right: 2rem; padding-top: .3rem; font-size: .73rem; color: var(--grey-mid); line-height: 1.4; }
+  .timeline-dot { position: absolute; left: 6.7rem; top: .45rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--grey-light); transition: transform .2s, box-shadow .2s; }
+  .timeline-item:hover .timeline-dot { transform: scale(1.4); box-shadow: 0 0 0 4px rgba(200,169,110,.2); }
+  .timeline-body { background: var(--white); padding: 1.5rem 1.8rem; border-radius: 2px; border-left: 2px solid transparent; transition: border-color .25s, box-shadow .25s, transform .25s; }
+  .timeline-body:hover { border-color: var(--accent); box-shadow: 0 4px 24px rgba(13,27,42,.06); transform: translateX(4px); }
+  .timeline-company { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .timeline-role { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--navy); margin-bottom: .5rem; }
+  .timeline-desc { font-size: .84rem; line-height: 1.7; color: #4a4540; }
+
+  /* SKILLS */
+  #skills { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .skill-group { background: var(--grey-light); padding: 1.8rem; border-radius: 2px; transition: transform .25s, box-shadow .25s; }
+  .skill-group:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(13,27,42,.06); }
+  .skill-group-title { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .skill-tag { display: inline-block; background: var(--white); color: var(--navy); font-size: .8rem; padding: .28rem .75rem; border-radius: 2px; margin: .2rem .2rem 0 0; border: 1px solid rgba(13,27,42,.08); transition: background .2s, color .2s; }
+  .skill-tag:hover { background: var(--accent); color: var(--navy); }
+
+  /* CONTACT */
+  #contact { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); text-align: center; padding: 7rem 5rem; position: relative; overflow: hidden; }
+  #contact::before { content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(200,169,110,.06) 0%, transparent 70%); pointer-events: none; }
+  .contact-tagline { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; color: var(--white); max-width: 600px; margin: 1rem auto 3rem; line-height: 1.3; }
+  .contact-tagline em { color: var(--accent); font-style: italic; }
+  .contact-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .contact-info { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(200,169,110,.15); }
+  .contact-info span { color: rgba(245,242,236,.6); font-size: .85rem; }
+  .contact-info a { color: var(--accent); text-decoration: none; }
+  .contact-info a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  footer { background: var(--navy); padding: 1.5rem 5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(200,169,110,.1); }
+  footer span { color: rgba(245,242,236,.3); font-size: .75rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+  /* TABLET */
+  @media (max-width: 960px) {
+    nav { padding: 1rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .expertise-grid { grid-template-columns: 1fr 1fr; }
+    .skills-grid { grid-template-columns: repeat(2,1fr); }
+    footer { padding: 1rem 2rem; flex-direction: column; gap: .5rem; text-align: center; }
+  }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    nav { padding: .9rem 1.4rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 3.5rem 1.4rem; }
+    #about { padding: 3.5rem 1.4rem; }
+    #contact { padding: 4rem 1.4rem; }
+    .hero-inner { padding: 6rem 1.4rem 3rem; }
+    .hero-name { font-size: 3.5rem; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-secondary { width: 100%; max-width: 300px; text-align: center; }
+    .expertise-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .timeline::before { left: 0; }
+    .timeline-item { grid-template-columns: 1fr; gap: .4rem; padding-left: 1.2rem; }
+    .timeline-date { text-align: left; padding-right: 0; color: var(--accent); }
+    .timeline-dot { left: -1.5rem; }
+    .timeline-body:hover { transform: none; }
+    .contact-info { flex-direction: column; align-items: center; gap: 1rem; }
+    .contact-actions { flex-direction: column; align-items: center; }
+    footer { padding: 1rem 1.4rem; flex-direction: column; gap: .4rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">S. Moses</div>
+  <ul class="nav-links">
+    <li><a href="#about">Über mich</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Erfahrung</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Kontakt</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu">✕</button>
+  <a href="#about" class="mobile-link">Über mich</a>
+  <a href="#expertise" class="mobile-link">Expertise</a>
+  <a href="#experience" class="mobile-link">Erfahrung</a>
+  <a href="#skills" class="mobile-link">Skills</a>
+  <a href="#contact" class="mobile-link" style="color:var(--accent)">Kontakt</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Dual Student · Accenture &amp; DHBW Stuttgart</div>
+    <h1 class="hero-name">Sharon <span>Moses</span></h1>
+    <p class="hero-subtitle">BWL &amp; Digital Commerce Management</p>
+    <p class="hero-org">Accenture Technology Solutions · DHBW Stuttgart</p>
+    <div class="hero-divider"></div>
+    <p class="hero-value">
+      Ich verbinde wirtschaftliches Denken mit technischem Verständnis,
+      um digitale Transformation nicht nur zu verstehen, sondern aktiv zu gestalten.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Jetzt vernetzen</a>
+      <a href="#expertise" class="btn-secondary">Meine Expertise</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-eyebrow reveal">Strategie trifft Umsetzung</div>
+  <h2 class="section-title reveal reveal-delay-1">Drei Kompetenzen,<br>die einen Unterschied machen</h2>
+  <div class="expertise-grid">
+    <div class="expertise-card reveal reveal-delay-1">
+      <div class="expertise-num">01</div>
+      <div class="expertise-title">Business &amp; Management</div>
+      <p class="expertise-text">
+        Strategisches Verständnis für Prozessorganisation und Controlling, geschärft durch
+        eine langjährige wirtschaftliche Spezialisierung. Die Fortführung dieser Expertise
+        an der DHBW Stuttgart ermöglicht es mir, betriebswirtschaftliche Theorie mit den
+        Anforderungen der digitalen Wirtschaft zu vereinen.
+      </p>
+    </div>
+    <div class="expertise-card reveal reveal-delay-2">
+      <div class="expertise-num">02</div>
+      <div class="expertise-title">Digitale Transformation</div>
+      <p class="expertise-text">
+        Praktische Erfahrung in Agile/Scrum, Projektmanagement und Requirements Engineering
+        durch das Accenture KickStart-Trainingsprogramm. Technisches Hintergrundwissen aus
+        einem früheren Ingenieursstudium mit Modulen in Datenanalyse und Algorithmen.
+      </p>
+    </div>
+    <div class="expertise-card reveal reveal-delay-3">
+      <div class="expertise-num">03</div>
+      <div class="expertise-title">Analytik &amp; Problemlösung</div>
+      <p class="expertise-text">
+        Erfahrung in der Analyse von Telemetriedaten und Signalverarbeitungsalgorithmen (DLR).
+        Kombiniert mit Python-Kenntnissen und einem strukturierten, lösungsorientierten Arbeitsstil.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-content">
+    <div class="section-eyebrow reveal" style="justify-content:center">Über mich</div>
+    <h2 class="section-title light reveal reveal-delay-1" style="text-align:center">Wo Wirtschaft auf Technik trifft</h2>
+    <p class="about-text reveal reveal-delay-1">
+      Ich bin Sharon Moses — Dual Student bei Accenture Technology Solutions und studiere
+      BWL &amp; Digital Commerce Management an der DHBW Stuttgart. Was mich ausmacht: Ich denke
+      wirtschaftlich und arbeite technisch präzise.
+    </p>
+    <p class="about-text reveal reveal-delay-2">
+      Brüche im Lebenslauf betrachte ich als wertvolle Perspektivwechsel. Mein Hintergrund
+      im Bauingenieurwesen und Management hat mein analytisches Denken geschärft und mir ein
+      stabiles Fundament in der Prozessorganisation gegeben. Diese Expertise setze ich gezielt
+      ein, um die digitale Transformation in komplexen Projektumfeldern aktiv zu gestalten.
+    </p>
+    <p class="about-text reveal reveal-delay-3">
+      Analytisches Denken, schnelle Auffassungsgabe und Teamarbeit — das sind keine
+      Phrasen für mich, sondern Eigenschaften, die ich täglich beweise.
+    </p>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow reveal">Berufliche Stationen</div>
+  <h2 class="section-title reveal reveal-delay-1">Erfahrung, die zählt</h2>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">09/2024<br>–&nbsp;Heute</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-body">
+        <div class="timeline-company">Accenture Technology Solutions BV &amp; Co. KG</div>
+        <div class="timeline-role">Dual Study KickStart</div>
+        <p class="timeline-desc">Zentrales 10-wöchiges Trainingsprogramm für Dual-Studierende. Training in Soft Skills, Projektmanagement, Agile/Scrum und Requirements Engineering.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-date">03/2020</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-body">
+        <div class="timeline-company">Deutsches Zentrum für Luft- und Raumfahrt (DLR)</div>
+        <div class="timeline-role">Satellitenkommunikation — Praktikum</div>
+        <p class="timeline-desc">Analyse von Telemetriedaten zur Leistungsbeurteilung von Satelliten- und Kommunikationssystemen. Entwicklung und Optimierung von Algorithmen zur Signalverarbeitung.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-date">09–11/2019</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-body">
+        <div class="timeline-company">Ambulanter Pflegedienst Lazerus GmbH</div>
+        <div class="timeline-role">Bürokaufmann im Pflegebereich</div>
+        <p class="timeline-desc">Organisation und Verwaltung zentraler Geschäftsprozesse. Schnittstelle zwischen Pflegepersonal, Patienten und Verwaltung.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal reveal-delay-3">
+      <div class="timeline-date">03–05/2019</div>
+      <div class="timeline-dot"></div>
+      <div class="timeline-body">
+        <div class="timeline-company">BKG — Cross Cultural Street Football Leagues</div>
+        <div class="timeline-role">Administration &amp; Operations</div>
+        <p class="timeline-desc">Erstellung von Kennzahlen und Auswertungen für das Projektmanagement. Unterstützung in der Finanz- und Buchführung.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow reveal">Kenntnisse &amp; Fähigkeiten</div>
+  <h2 class="section-title reveal reveal-delay-1">Expertise &amp; Fokus</h2>
+  <div class="skills-grid">
+    <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group-title">Software &amp; Tools</div>
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">MS Office</span>
+      <span class="skill-tag">Excel</span>
+      <span class="skill-tag">Power BI</span>
+      <span class="skill-tag">Power Apps</span>
+      <span class="skill-tag">CAD / Solibri</span>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group-title">Methoden</div>
+      <span class="skill-tag">Agile / Scrum</span>
+      <span class="skill-tag">Projektmanagement</span>
+      <span class="skill-tag">Requirements Eng.</span>
+      <span class="skill-tag">Datenanalyse</span>
+      <span class="skill-tag">Automation</span>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <div class="skill-group-title">Zielbranchen</div>
+      <span class="skill-tag">Automotive</span>
+      <span class="skill-tag">Consulting / Banking</span>
+      <span class="skill-tag">Sales</span>
+      <span class="skill-tag">Energy &amp; Sustainability</span>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <div class="skill-group-title">Sprachen</div>
+      <span class="skill-tag">Deutsch (C1)</span>
+      <span class="skill-tag">Englisch (B2)</span>
+      <span class="skill-tag">Spanisch (A1)</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow reveal" style="justify-content:center">Kontakt</div>
+  <h2 class="contact-tagline reveal reveal-delay-1">
+    <em>Gemeinsam neue Perspektiven schaffen.</em>
+  </h2>
+  <div class="contact-actions reveal reveal-delay-2">
+    <a href="/cdn-cgi/l/email-protection#5b28333a2934357536753634283e281b3a38383e352f2e293e75383436" class="btn-primary">E-Mail schreiben</a>
+    <a href="https://www.linkedin.com/in/sharon-moses-02754b283/" target="_blank" class="btn-secondary">LinkedIn Profil</a>
+  </div>
+  <div class="contact-info reveal reveal-delay-3">
+    <span>✉️ <a href="/cdn-cgi/l/email-protection#e99a81889b8687c784c784869a8c9aa9888a8a8c879d9c9b8cc78a8684"><span class="__cf_email__" data-cfemail="88fbe0e9fae7e6a6e5a6e5e7fbedfbc8e9ebebede6fcfdfaeda6ebe7e5">[email&#160;protected]</span></a></span>
+    <span>📍 München &amp; Stuttgart</span>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Sharon Moses</span>
+  <span>BWL &amp; Digital Commerce Management · DHBW Stuttgart · Accenture</span>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = document.getElementById('closeMenu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
